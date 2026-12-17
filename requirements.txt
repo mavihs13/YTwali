@@ -29,6 +29,8 @@ pydantic==2.14.4
 
 # Web UI
 streamlit==1.66.0
+fastapi==0.115.12
+uvicorn==0.34.2
 
 # Configuration
 python-dotenv==1.2.4

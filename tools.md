@@ -136,3 +136,26 @@ pip install -r requirements.txt
 ```
 
 The exact versions are pinned in `requirements.txt` to improve repeatability. Upgrade packages deliberately and test the application after any dependency change.
+
+## Web Integration
+
+### FastAPI
+FastAPI provides the server-side integration API. It reuses the existing transcript, chunking, embedding, retrieval, and answer-generation modules instead of duplicating the RAG workflow. API keys remain server-side.
+
+### Uvicorn
+Uvicorn is the ASGI server used to run FastAPI locally or in a deployment environment.
+
+### React and Vite
+React builds the interactive UI, while Vite provides the development server and production bundle.
+
+### Tailwind CSS
+Tailwind CSS supplies utility-based styling for the responsive SaaS layout.
+
+### Axios
+Axios communicates with FastAPI through a centralized API client and environment-based base URL.
+
+### Lucide React
+Lucide React provides lightweight, accessible SVG interface icons.
+
+### React Markdown
+React Markdown renders formatted text, lists, headings, and code returned in AI answers.

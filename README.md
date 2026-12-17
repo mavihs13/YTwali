@@ -74,6 +74,12 @@ Answer from transcript context
 | NumPy | Numerical array operations |
 | scikit-learn | Machine-learning and similarity utilities |
 | Beautiful Soup / PyPDF | Optional document loading and web/PDF processing tools |
+| FastAPI | Backend API integration layer |
+| React + Vite | Responsive web interface |
+| Tailwind CSS | Component and application styling |
+| Axios | Frontend API communication |
+| Lucide React | Accessible interface icons |
+| React Markdown | Rendering formatted AI responses |
 
 For a package-by-package explanation, see [tools.md](tools.md).
 
@@ -94,6 +100,19 @@ YTWali/
     |-- retriever.py              # Configures semantic retrieval
     |-- generation.py             # Builds the Groq answer chain
     `-- augmentation.py           # Shared prompt reference
+```
+The web application adds:
+
+```text
+backend.py                       # FastAPI integration endpoints
+frontend/
+|-- src/
+|   |-- App.jsx                 # Responsive application layout
+|   |-- index.css               # Tailwind and custom design styles
+|   |-- services/api.js         # Centralized Axios API client
+|   `-- utils/youtube.js        # YouTube URL and ID parsing
+|-- vite.config.js              # Vite and Tailwind configuration
+`-- .env.example                # Frontend environment template
 ```
 
 ## Requirements
@@ -140,7 +159,13 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root:
+Copy the safe environment template and add your own key:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Then edit `.env`:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
@@ -179,6 +204,78 @@ Ask a question: exit
 ```
 
 Type `exit` to end the session.
+
+## Web Application
+
+YTWali also includes a professional React interface backed by FastAPI. The React app does not contain or receive Groq or Hugging Face credentials.
+
+### Start the backend
+
+From the project root:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn backend:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Verify the API:
+
+```text
+http://127.0.0.1:8000/api/health
+http://127.0.0.1:8000/docs
+```
+
+### Start the React frontend
+
+Open a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+For a custom backend address, copy the environment template:
+
+```powershell
+Copy-Item frontend\.env.example frontend\.env
+```
+
+Set:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+### Web API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Check API availability |
+| `POST` | `/api/videos/process` | Validate a video ID, load the transcript, split text, generate embeddings, and prepare retrieval |
+| `POST` | `/api/chat` | Ask a question about the currently processed video |
+| `POST` | `/api/reset` | Clear the active in-memory video session |
+
+Example process request:
+
+```json
+{
+  "video_id": "dQw4w9WgXcQ"
+}
+```
+
+Example chat request:
+
+```json
+{
+  "question": "Summarize this video"
+}
+```
+
+The FastAPI session is in-memory for the MVP. Restarting the backend clears the active video. The React sidebar only displays videos that were successfully processed during the active frontend session.
 
 ## Input and Video Compatibility
 

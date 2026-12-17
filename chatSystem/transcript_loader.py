@@ -30,12 +30,15 @@ def load_transcript(video_id):
             snippet.text for snippet in fetched_transcript
         )
 
+        if not full_transcript.strip():
+            return None
+
         return full_transcript, language
 
     except TranscriptsDisabled:
         print("Transcript is disabled.")
-        return None, None
+        return None
 
     except NoTranscriptFound:
         print("English or Hindi transcript is not available.")
-        return None, None
+        return None
