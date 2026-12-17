@@ -1,0 +1,38 @@
+# LangChain framework
+langchain==1.4.6
+langchain-core==1.6.12
+langchain-classic==1.0.8
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+
+# Model integrations
+langchain-groq==1.1.3
+langchain-google-genai==4.4.2
+langchain-huggingface==1.2.3
+
+# Vector stores and document loading
+langchain-chroma==1.2.0
+chromadb==1.5.9
+pypdf==7.2.0
+wikipedia==1.4.0
+beautifulsoup4==4.15.0
+youtube-transcript-api==1.2.6
+
+# Hugging Face local/API models and embeddings
+transformers==5.20.1
+torch==2.14.1
+huggingface-hub==1.33.0
+sentence-transformers==6.1.0
+
+# Structured output
+pydantic==2.14.4
+
+# Web UI
+streamlit==1.66.0
+
+# Configuration
+python-dotenv==1.2.4
+
+# Embedding similarity utilities
+numpy==2.5.4
+scikit-learn==1.9.1

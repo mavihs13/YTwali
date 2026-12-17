@@ -1,0 +1,28 @@
+# Python virtual environment
+venv/
+.venv/
+
+# API keys and environment variables
+.env
+.env.*
+*.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook cache
+.ipynb_checkpoints/
+
+# Generated application data
+YT_data/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# GitHub automation runtime
+.github/modernize/.runtime/
